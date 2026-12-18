@@ -6,6 +6,7 @@ import {
   ORIGINAL_QUOTES,
   RESEARCH_PILLARS,
   SOCIAL_LINKS,
+  SUBSTACK_DISPATCHES,
   THEORY_OF_CHANGE_STEPS,
   type PageRoute,
 } from '../data/amyndraData';
@@ -389,33 +390,24 @@ export function HomePage({onNavigate}: HomePageProps) {
         </div>
       </section>
 
-      {/* ── SUBSTACK DISPATCHES (BLOG EMPTY FOR NOW, UPDATED VIA SUBSTACK) ── */}
+      {/* ── SUBSTACK DISPATCH ── */}
       <section className="border-b border-white/12 bg-[#050505] py-16 md:py-20">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-6 md:flex-row md:items-center">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">
-              Blog &amp; Dispatches · Updated via Substack
+              Blog &amp; Dispatches · Substack
             </p>
             <h2 className="mt-2 font-mono text-2xl font-bold text-white md:text-3xl">
-              Writing lives on Substack.
+              {SUBSTACK_DISPATCHES[0].title} — {SUBSTACK_DISPATCHES[0].subtitle}
             </h2>
             <p className="mt-2 text-sm text-white/55">
-              Read ongoing essays directly — including{' '}
-              <a
-                href={SOCIAL_LINKS.substackFeaturedPost}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white underline underline-offset-4 hover:opacity-80"
-              >
-                Being in Modern Era
-              </a>
-              .
+              Latest dispatch by {SUBSTACK_DISPATCHES[0].author} on Substack.
             </p>
           </div>
 
           <div className="flex flex-wrap gap-3">
             <a
-              href={SOCIAL_LINKS.substackFeaturedPost}
+              href={SUBSTACK_DISPATCHES[0].url}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 border border-white bg-white px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-black transition-colors hover:bg-transparent hover:text-white"

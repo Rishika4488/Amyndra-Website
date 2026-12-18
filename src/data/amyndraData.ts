@@ -12,12 +12,31 @@ export const BRAND_LOGOS = {
 };
 
 export const SOCIAL_LINKS = {
-  substack: 'https://rishikarai.substack.com/',
-  substackFeaturedPost: 'https://rishikarai.substack.com/p/being-in-modern-era',
+  substack: 'https://rishikarai4488.substack.com/',
   linkedin: 'https://www.linkedin.com/in/rishika-rai-058520149/',
   twitter: 'https://x.com/Amyndralabs',
   email: 'rishika@amyndralabs.org',
 };
+
+export interface SubstackDispatch {
+  id: string;
+  title: string;
+  subtitle: string;
+  author: string;
+  url: string;
+  useDascLogo?: boolean;
+}
+
+export const SUBSTACK_DISPATCHES: SubstackDispatch[] = [
+  {
+    id: 'dasc',
+    title: 'DASC',
+    subtitle: 'Delhi AI Alignment and Safety Collective',
+    author: 'Rishika Rai',
+    url: 'https://rishikarai4488.substack.com/p/dasc',
+    useDascLogo: true,
+  },
+];
 
 export interface AttributedQuote {
   id: string;
