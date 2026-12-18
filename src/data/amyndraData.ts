@@ -14,7 +14,7 @@ export const BRAND_LOGOS = {
 export const SOCIAL_LINKS = {
   substack: 'https://rishikarai.substack.com/',
   substackFeaturedPost: 'https://rishikarai.substack.com/p/being-in-modern-era',
-  linkedin: 'https://www.linkedin.com/in/amyndra-labs-6908a9400/',
+  linkedin: 'https://www.linkedin.com/in/rishika-rai-058520149/',
   twitter: 'https://x.com/Amyndralabs',
   email: 'rishika@amyndralabs.org',
 };
