@@ -24,17 +24,17 @@ export function ResearchPage({onNavigate}: ResearchPageProps) {
   };
 
   return (
-    <div className="dark-surface bg-black pt-16 text-white">
+    <div className="bg-page pt-16 text-ink">
       {/* Compact Header */}
-      <section className="border-b border-white/12 py-14 md:py-20">
+      <section className="border-b border-line py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/40">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
             Amyndra Labs / Research
           </p>
-          <h1 className="mt-3 font-mono text-4xl font-bold tracking-[-0.03em] text-white md:text-6xl">
+          <h1 className="mt-3 font-mono text-4xl font-bold tracking-[-0.03em] text-ink md:text-6xl">
             Five Pillars, Visually.
           </h1>
-          <p className="mt-4 max-w-xl text-sm text-white/60 md:text-base">
+          <p className="mt-4 max-w-xl text-[15px] font-medium leading-relaxed text-ink-secondary md:text-base">
             Explore each foundational idea interactively — switch modes on any diagram to compare
             conventional thinking with Amyndra&apos;s view.
           </p>
@@ -42,13 +42,13 @@ export function ResearchPage({onNavigate}: ResearchPageProps) {
       </section>
 
       {/* Interactive Visual Pillar Explorer */}
-      <section className="border-b border-white/12 py-14 md:py-16">
+      <section className="border-b border-line py-14 md:py-16">
         <div className="mx-auto max-w-7xl px-6">
           {/* 5-Pillar Tab Bar */}
           <div
             role="tablist"
             aria-label="Research pillars"
-            className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5"
+            className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5"
           >
             {RESEARCH_PILLARS.map((pillar) => {
               const selected = pillar.id === activeId;
@@ -61,14 +61,14 @@ export function ResearchPage({onNavigate}: ResearchPageProps) {
                   onClick={() => handleSelectPillar(pillar.id)}
                   className={`relative border px-4 py-3.5 text-left transition-colors ${
                     selected
-                      ? 'border-white bg-white text-black'
-                      : 'border-white/15 bg-black text-white/65 hover:border-white/45 hover:text-white'
+                      ? 'border-ink bg-cta text-cta-ink'
+                      : 'border-line bg-card text-ink-secondary hover:border-line-strong hover:text-ink'
                   }`}
                 >
-                  <div className="font-mono text-[10px] tracking-[0.16em] opacity-60">
+                  <div className="font-mono text-[11px] font-bold tracking-[0.14em] opacity-75">
                     {pillar.num}
                   </div>
-                  <div className="mt-1 font-mono text-xs font-semibold uppercase tracking-[0.06em]">
+                  <div className="mt-1 font-mono text-xs font-bold uppercase tracking-[0.06em]">
                     {pillar.shortTitle}
                   </div>
                 </button>
@@ -76,7 +76,7 @@ export function ResearchPage({onNavigate}: ResearchPageProps) {
             })}
           </div>
 
-          {/* Interactive Split: Dominant Visual Concept on Left, Crystal-Clear Idea on Right */}
+          {/* Interactive Split */}
           <AnimatePresence mode="wait">
             <motion.div
               key={current.id}
@@ -87,43 +87,45 @@ export function ResearchPage({onNavigate}: ResearchPageProps) {
               className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12"
             >
               {/* Visual Concept Canvas */}
-              <div className="border border-white/15 bg-black lg:col-span-7">
+              <div className="border border-line bg-page lg:col-span-7">
                 <PillarVisualDiagram pillarId={current.id} />
               </div>
 
               {/* Plain-English First + Optional Formal Details */}
-              <div className="flex flex-col justify-between border border-white/15 bg-[#070707] p-7 md:p-8 lg:col-span-5">
+              <div className="flex flex-col justify-between border border-line bg-card p-7 md:p-8 lg:col-span-5">
                 <div>
-                  <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">
+                  <div className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
                     Pillar {current.num} · In Simple Terms
                   </div>
-                  <h2 className="mt-3 font-serif text-2xl italic leading-snug text-white md:text-[28px]">
+                  <h2 className="mt-3 font-serif text-2xl font-medium italic leading-snug text-ink md:text-[28px]">
                     “{current.plainEnglish}”
                   </h2>
-                  <p className="mt-4 font-mono text-xs uppercase tracking-[0.1em] text-white/45">
+                  <p className="mt-4 font-mono text-xs font-bold uppercase tracking-[0.1em] text-ink-muted">
                     {current.title}
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-white/65">{current.oneLiner}</p>
+                  <p className="mt-2 text-[15px] font-medium leading-relaxed text-ink-secondary">
+                    {current.oneLiner}
+                  </p>
 
-                  {/* Collapsible Formal / Scientific Detail so page stays uncluttered */}
-                  <div className="mt-6 border-t border-white/10 pt-4">
+                  {/* Collapsible Formal / Scientific Detail */}
+                  <div className="mt-6 border-t border-line pt-4">
                     <button
                       type="button"
                       aria-expanded={showFormal}
                       onClick={() => setShowFormal((prev) => !prev)}
-                      className="flex w-full items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-white/55 transition-colors hover:text-white"
+                      className="flex w-full items-center justify-between font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink-secondary transition-colors hover:text-ink"
                     >
                       <span>Formal Research Lens</span>
                       <ChevronDown
-                        className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                          showFormal ? 'rotate-180 text-white' : ''
+                        className={`h-4 w-4 transition-transform duration-150 ${
+                          showFormal ? 'rotate-180 text-ink' : ''
                         }`}
                       />
                     </button>
                     {showFormal && (
-                      <div className="mt-3 space-y-3 text-[13px] leading-relaxed text-white/65">
+                      <div className="mt-3 space-y-3 text-sm font-medium leading-relaxed text-ink-secondary">
                         <p>{current.summary}</p>
-                        <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-white/40">
+                        <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs font-semibold text-ink-muted">
                           {current.tags.map((tag) => (
                             <span key={tag}>· {tag}</span>
                           ))}
@@ -133,14 +135,14 @@ export function ResearchPage({onNavigate}: ResearchPageProps) {
                   </div>
                 </div>
 
-                <div className="mt-8 border-t border-white/10 pt-5">
+                <div className="mt-8 border-t border-line pt-5">
                   <button
                     type="button"
                     onClick={() => onNavigate('contact')}
-                    className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-white underline underline-offset-4 transition-opacity hover:opacity-75"
+                    className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink underline underline-offset-4 transition-opacity hover:opacity-75"
                   >
                     Collaborate on {current.shortTitle}
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>
               </div>
@@ -153,20 +155,22 @@ export function ResearchPage({onNavigate}: ResearchPageProps) {
       <section className="py-14 md:py-16">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mb-6 flex items-baseline justify-between">
-            <h2 className="font-mono text-lg font-bold text-white">Connected Fields</h2>
-            <span className="font-mono text-xs text-white/35 tabular-nums">12 Domains</span>
+            <h2 className="font-mono text-xl font-bold text-ink">Connected Fields</h2>
+            <span className="font-mono text-xs font-semibold text-ink-muted tabular-nums">
+              12 Domains
+            </span>
           </div>
 
-          <div className="grid grid-cols-2 gap-px bg-white/10 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-px bg-line sm:grid-cols-3 lg:grid-cols-4">
             {SCIENTIFIC_FIELDS.map((field, i) => (
               <div
                 key={field}
-                className="bg-black px-4 py-4 transition-colors hover:bg-white/[0.03]"
+                className="bg-card px-4 py-4 transition-colors hover:bg-card-hover"
               >
-                <span className="mr-2 font-mono text-[10px] text-white/30 tabular-nums">
+                <span className="mr-2 font-mono text-xs font-bold text-ink-muted tabular-nums">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <span className="font-mono text-xs text-white/80">{field}</span>
+                <span className="font-mono text-xs font-semibold text-ink">{field}</span>
               </div>
             ))}
           </div>

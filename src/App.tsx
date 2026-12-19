@@ -47,7 +47,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-black text-white">
+    <div className="flex min-h-screen flex-col bg-page text-ink">
       <Navbar activePage={activePage} onNavigate={navigate} />
 
       <main className="flex-1">

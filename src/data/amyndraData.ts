@@ -16,6 +16,7 @@ export const SOCIAL_LINKS = {
   linkedin: 'https://www.linkedin.com/in/rishika-rai-058520149/',
   twitter: 'https://x.com/Amyndralabs',
   email: 'rishika@amyndralabs.org',
+  infoEmail: 'info@amyndralabs.org',
 };
 
 export interface SubstackDispatch {

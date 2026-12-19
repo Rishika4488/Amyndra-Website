@@ -103,7 +103,6 @@ export function WaveInterferenceCanvas({
     }
 
     const draw = (now: number) => {
-      // Strictly clamp dt >= 0 so first frame or clock skew never creates negative phase/radii
       const rawDt = lastTs === null ? 0 : (now - lastTs) / 1000;
       const dt = Math.max(0, Math.min(0.05, rawDt));
       lastTs = now;
@@ -114,6 +113,10 @@ export function WaveInterferenceCanvas({
         paused: isPaused,
         variant: mode,
       } = paramsRef.current;
+
+      const isLight = false;
+      const rgb = '255, 255, 255';
+      const solidInk = '#ffffff';
 
       if (!isPaused && !prefersReducedMotion) {
         const speed = mode === 'hero' ? 0.55 : 0.9 + (freq / 80) * 0.9;
@@ -128,10 +131,9 @@ export function WaveInterferenceCanvas({
       ctx.clearRect(0, 0, width, height);
 
       if (mode === 'hero') {
-        // Subtle architectural grid + coupled oscillatory wave contours
         const grid = 60;
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
-        ctx.lineWidth = 0.5;
+        ctx.strokeStyle = `rgba(${rgb}, ${isLight ? 0.055 : 0.045})`;
+        ctx.lineWidth = 0.75;
         ctx.beginPath();
         for (let gx = grid; gx < width; gx += grid) {
           ctx.moveTo(gx, 0);
@@ -169,15 +171,14 @@ export function WaveInterferenceCanvas({
             else ctx.lineTo(x, baseY + disp);
           }
 
-          const alpha = 0.045 + Math.min(0.22, maxEnergy * 0.13);
-          ctx.strokeStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = 0.85;
+          const alpha = (isLight ? 0.06 : 0.055) + Math.min(0.24, maxEnergy * 0.14);
+          ctx.strokeStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.0;
           ctx.stroke();
         }
 
-        // Subtle focal axis crosshair
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.09)';
-        ctx.lineWidth = 0.75;
+        ctx.strokeStyle = `rgba(${rgb}, ${isLight ? 0.14 : 0.11})`;
+        ctx.lineWidth = 0.85;
         ctx.setLineDash([3, 6]);
         ctx.beginPath();
         ctx.moveTo(sx1, 0);
@@ -187,13 +188,12 @@ export function WaveInterferenceCanvas({
         ctx.stroke();
         ctx.setLineDash([]);
 
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
-        ctx.lineWidth = 0.9;
+        ctx.strokeStyle = `rgba(${rgb}, ${isLight ? 0.3 : 0.26})`;
+        ctx.lineWidth = 1.1;
         ctx.beginPath();
         ctx.arc(sx1, sy1, 20, 0, Math.PI * 2);
         ctx.stroke();
       } else {
-        // Focused Coupled Wave-State Coherence Monitor
         const cx = width * smoothPointerRef.current.x;
         const cy = height * Math.min(0.62, Math.max(0.28, smoothPointerRef.current.y));
         const split = Math.min(width, height) * (0.11 + (1.6 - kappa) * 0.075);
@@ -201,9 +201,8 @@ export function WaveInterferenceCanvas({
         const s2x = cx + split;
         const sy = cy;
 
-        // Subtle grid
         const gridStep = 36;
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+        ctx.strokeStyle = `rgba(${rgb}, ${isLight ? 0.07 : 0.06})`;
         ctx.lineWidth = 0.75;
         ctx.beginPath();
         for (let gx = gridStep; gx < width; gx += gridStep) {
@@ -216,7 +215,6 @@ export function WaveInterferenceCanvas({
         }
         ctx.stroke();
 
-        // Guaranteed strictly positive ring spacing and positive starting radius
         const ringSpacing = Math.max(12, 34 - (freq / 80) * 18);
         const maxR = Math.max(1, Math.hypot(width, height) * 0.72);
         const rawMod = (phase * 18) % ringSpacing;
@@ -224,9 +222,9 @@ export function WaveInterferenceCanvas({
 
         for (let r = phaseOffset; r < maxR; r += ringSpacing) {
           if (r <= 0.5) continue;
-          const fade = Math.max(0.025, 1 - r / maxR);
-          ctx.strokeStyle = `rgba(255, 255, 255, ${(fade * 0.34).toFixed(3)})`;
-          ctx.lineWidth = 0.85;
+          const fade = Math.max(0.035, 1 - r / maxR);
+          ctx.strokeStyle = `rgba(${rgb}, ${(fade * (isLight ? 0.42 : 0.38)).toFixed(3)})`;
+          ctx.lineWidth = 1.0;
 
           ctx.beginPath();
           ctx.arc(s1x, sy, r, 0, Math.PI * 2);
@@ -237,7 +235,6 @@ export function WaveInterferenceCanvas({
           ctx.stroke();
         }
 
-        // Bottom live phase-coherence trace
         const baselineY = height * 0.84;
         const samples = Math.max(120, Math.floor(width / 3));
         ctx.beginPath();
@@ -253,29 +250,27 @@ export function WaveInterferenceCanvas({
           if (i === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = solidInk;
+        ctx.lineWidth = 1.8;
         ctx.stroke();
 
-        // Baseline hairline
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
-        ctx.lineWidth = 0.75;
+        ctx.strokeStyle = `rgba(${rgb}, 0.28)`;
+        ctx.lineWidth = 0.85;
         ctx.beginPath();
         ctx.moveTo(0, baselineY);
         ctx.lineTo(width, baselineY);
         ctx.stroke();
 
-        // Coupled oscillator nodes
         [s1x, s2x].forEach((sx) => {
-          ctx.fillStyle = '#FFFFFF';
+          ctx.fillStyle = solidInk;
           ctx.beginPath();
-          ctx.arc(sx, sy, 2.5, 0, Math.PI * 2);
+          ctx.arc(sx, sy, 3, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
-          ctx.lineWidth = 0.85;
+          ctx.strokeStyle = `rgba(${rgb}, 0.5)`;
+          ctx.lineWidth = 1.0;
           ctx.beginPath();
-          ctx.arc(sx, sy, 9, 0, Math.PI * 2);
+          ctx.arc(sx, sy, 9.5, 0, Math.PI * 2);
           ctx.stroke();
         });
       }

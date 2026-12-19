@@ -1,17 +1,59 @@
 @import "tailwindcss";
 
-@theme {
+:root {
+  --surface-page: #000000;
+  --surface-subtle: #080808;
+  --surface-card: #0c0c0c;
+  --surface-card-hover: #151515;
+  --surface-nav: rgba(0, 0, 0, 0.92);
+  --ink-primary: #ffffff;
+  --ink-secondary: #d4d4d4;
+  --ink-muted: #a3a3a3;
+  --line-subtle: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.34);
+  --cta-bg: #ffffff;
+  --cta-ink: #000000;
+  --slider-track: rgba(255, 255, 255, 0.34);
+  --slider-thumb: #ffffff;
+  --slider-thumb-border: #000000;
+  --hero-grad-from: rgba(0, 0, 0, 0.52);
+  --hero-grad-via: rgba(0, 0, 0, 0.34);
+  --hero-grad-to: #000000;
+  --dasc-grid-line: rgba(255, 255, 255, 0.045);
+  color-scheme: dark;
+}
+
+@theme inline {
   --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-page: var(--surface-page);
+  --color-subtle: var(--surface-subtle);
+  --color-card: var(--surface-card);
+  --color-card-hover: var(--surface-card-hover);
+  --color-nav: var(--surface-nav);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line-subtle);
+  --color-line-strong: var(--line-strong);
+  --color-cta: var(--cta-bg);
+  --color-cta-ink: var(--cta-ink);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #050505;
-    color: #0a0a0a;
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+    font-weight: 500;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -29,12 +71,8 @@
   }
 
   :focus-visible {
-    outline: 2px solid #0a0a0a;
+    outline: 2px solid var(--ink-primary);
     outline-offset: 2px;
-  }
-
-  .dark-surface :focus-visible {
-    outline-color: #ffffff;
   }
 }
 
@@ -46,6 +84,22 @@
   font-variant-numeric: tabular-nums;
 }
 
+.hero-vignette {
+  background: linear-gradient(
+    to bottom,
+    var(--hero-grad-from),
+    var(--hero-grad-via),
+    var(--hero-grad-to)
+  );
+}
+
+.dasc-grid-bg {
+  background-image:
+    linear-gradient(var(--dasc-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--dasc-grid-line) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
 /* Monochrome laboratory range slider */
 input[type='range'].lab-slider {
   -webkit-appearance: none;
@@ -55,34 +109,34 @@ input[type='range'].lab-slider {
 }
 
 input[type='range'].lab-slider::-webkit-slider-runnable-track {
-  height: 1px;
-  background: rgba(255, 255, 255, 0.28);
+  height: 2px;
+  background: var(--slider-track);
 }
 
 input[type='range'].lab-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 11px;
-  height: 11px;
-  background: #ffffff;
-  border: 1px solid #050505;
-  margin-top: -5px;
+  width: 13px;
+  height: 13px;
+  background: var(--slider-thumb);
+  border: 2px solid var(--slider-thumb-border);
+  margin-top: -5.5px;
   transition: transform 150ms ease;
 }
 
 input[type='range'].lab-slider:hover::-webkit-slider-thumb {
-  transform: scale(1.2);
+  transform: scale(1.18);
 }
 
 input[type='range'].lab-slider::-moz-range-track {
-  height: 1px;
-  background: rgba(255, 255, 255, 0.28);
+  height: 2px;
+  background: var(--slider-track);
 }
 
 input[type='range'].lab-slider::-moz-range-thumb {
-  width: 11px;
-  height: 11px;
+  width: 13px;
+  height: 13px;
   border-radius: 0;
-  background: #ffffff;
-  border: 1px solid #050505;
+  background: var(--slider-thumb);
+  border: 2px solid var(--slider-thumb-border);
 }

@@ -62,16 +62,13 @@ export function HomePage({onNavigate}: HomePageProps) {
   const activePillar = RESEARCH_PILLARS[selectedPillarIdx];
 
   return (
-    <div className="dark-surface bg-black text-white">
+    <div className="bg-page text-ink">
       {/* ── HERO ── */}
-      <section className="relative flex min-h-[88vh] flex-col justify-between overflow-hidden border-b border-white/12 pt-16">
+      <section className="relative flex min-h-[88vh] flex-col justify-between overflow-hidden border-b border-line pt-16">
         <div className="pointer-events-none absolute inset-0">
           <WaveInterferenceCanvas variant="hero" paused={heroPaused} interactive />
         </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-black"
-        />
+        <div aria-hidden="true" className="hero-vignette pointer-events-none absolute inset-0" />
 
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 py-20 md:py-24">
           <motion.div
@@ -84,15 +81,15 @@ export function HomePage({onNavigate}: HomePageProps) {
               <BrandLogo brand="amyndra" className="h-14 w-auto md:h-16" />
             </div>
 
-            <h1 className="font-mono text-4xl font-bold leading-[1.03] tracking-[-0.03em] text-white sm:text-6xl lg:text-[74px]">
+            <h1 className="font-mono text-4xl font-bold leading-[1.04] tracking-[-0.03em] text-ink sm:text-6xl lg:text-[72px]">
               <DecodeText text="FOUNDATIONAL" />
               <br />
               <DecodeText text="INTELLIGENCE" />
               <br />
-              <span className="text-white/30">SCIENCE</span>
+              <span className="text-ink-muted">SCIENCE</span>
             </h1>
 
-            <p className="mt-6 font-mono text-sm tracking-[0.06em] text-white/60 md:text-base">
+            <p className="mt-6 font-mono text-base font-semibold tracking-[0.04em] text-ink-secondary md:text-lg">
               before AI, before mind, before self
             </p>
 
@@ -100,42 +97,42 @@ export function HomePage({onNavigate}: HomePageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('research')}
-                className="inline-flex items-center gap-2 border border-white bg-white px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-black transition-colors duration-150 hover:bg-transparent hover:text-white"
+                className="inline-flex items-center gap-2 border border-ink bg-cta px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-cta-ink transition-colors duration-150 hover:bg-transparent hover:text-ink"
               >
                 Explore Research
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('dasc')}
-                className="inline-flex items-center gap-2 border border-white/25 px-6 py-3 font-mono text-xs uppercase tracking-[0.14em] text-white/80 transition-colors duration-150 hover:border-white hover:text-white"
+                className="inline-flex items-center gap-2 border border-line-strong bg-page/70 px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink transition-colors duration-150 hover:border-ink hover:bg-card"
               >
                 DASC Collective
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </motion.div>
         </div>
 
         {/* Compact Grounded Proof Strip */}
-        <div className="relative z-10 border-t border-white/12 bg-black/80 backdrop-blur-xs">
+        <div className="relative z-10 border-t border-line bg-nav backdrop-blur-xs">
           <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-6 py-4 sm:flex-row sm:items-center">
             <div className="grid grid-cols-2 gap-6 sm:flex sm:items-center sm:gap-10">
               <div>
-                <span className="font-mono text-sm font-semibold text-white tabular-nums">05</span>
-                <span className="ml-2 font-mono text-[11px] uppercase tracking-[0.12em] text-white/45">
+                <span className="font-mono text-sm font-bold text-ink tabular-nums">05</span>
+                <span className="ml-2 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-ink-muted">
                   Pillars
                 </span>
               </div>
               <div>
-                <span className="font-mono text-sm font-semibold text-white tabular-nums">12</span>
-                <span className="ml-2 font-mono text-[11px] uppercase tracking-[0.12em] text-white/45">
+                <span className="font-mono text-sm font-bold text-ink tabular-nums">12</span>
+                <span className="ml-2 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-ink-muted">
                   Domains
                 </span>
               </div>
               <div>
-                <span className="font-mono text-sm font-semibold text-white">DASC</span>
-                <span className="ml-2 font-mono text-[11px] uppercase tracking-[0.12em] text-white/45">
+                <span className="font-mono text-sm font-bold text-ink">DASC</span>
+                <span className="ml-2 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-ink-muted">
                   Delhi Collective
                 </span>
               </div>
@@ -144,7 +141,7 @@ export function HomePage({onNavigate}: HomePageProps) {
                   href={SOCIAL_LINKS.substack}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/75 underline underline-offset-4 hover:text-white"
+                  className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-ink underline underline-offset-4 hover:opacity-75"
                 >
                   Substack ↗
                 </a>
@@ -154,9 +151,9 @@ export function HomePage({onNavigate}: HomePageProps) {
             <button
               type="button"
               onClick={() => setHeroPaused((p) => !p)}
-              className="inline-flex items-center gap-2 self-start border border-white/20 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/65 transition-colors hover:border-white hover:text-white sm:self-center"
+              className="inline-flex items-center gap-2 self-start border border-line-strong px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-secondary transition-colors hover:border-ink hover:text-ink sm:self-center"
             >
-              {heroPaused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
+              {heroPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
               {heroPaused ? 'Field Paused' : 'Wave-State Live'}
             </button>
           </div>
@@ -164,23 +161,23 @@ export function HomePage({onNavigate}: HomePageProps) {
       </section>
 
       {/* ── THEORY OF CHANGE · OBJECTIVE–SUBJECTIVE PLAY ── */}
-      <section className="border-b border-white/12 bg-[#040404] py-20 md:py-24">
+      <section className="border-b border-line bg-subtle py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="max-w-3xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/40">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
               Theory of Change
             </p>
-            <h2 className="text-balance mt-3 font-mono text-2xl font-bold leading-tight tracking-[-0.02em] text-white sm:text-3xl md:text-4xl">
+            <h2 className="text-balance mt-3 font-mono text-2xl font-bold leading-tight tracking-[-0.02em] text-ink sm:text-3xl md:text-4xl">
               Intelligence before computation is where the objective comes into play.
             </h2>
-            <p className="mt-4 font-serif text-xl italic text-white/80 md:text-2xl">
+            <p className="mt-4 font-serif text-xl font-medium italic text-ink-secondary md:text-2xl">
               Welcome to safety and alignment as an objective–subjective play.
             </p>
           </div>
 
           <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
             {/* Left: Visual 4-Step Theory of Change Pathway */}
-            <div className="space-y-2 lg:col-span-6">
+            <div className="space-y-2.5 lg:col-span-6">
               {THEORY_OF_CHANGE_STEPS.map((item, idx) => {
                 const isActive = idx === activeTocIdx;
                 return (
@@ -190,32 +187,34 @@ export function HomePage({onNavigate}: HomePageProps) {
                     onClick={() => setActiveTocIdx(idx)}
                     className={`w-full border p-5 text-left transition-colors duration-150 ${
                       isActive
-                        ? 'border-white bg-white/[0.06]'
-                        : 'border-white/12 bg-black hover:border-white/35'
+                        ? 'border-ink bg-card'
+                        : 'border-line bg-page hover:border-line-strong hover:bg-card-hover'
                     }`}
                   >
                     <div className="flex items-baseline justify-between gap-4">
                       <div className="flex items-baseline gap-3">
                         <span
-                          className={`font-mono text-xs tabular-nums ${
-                            isActive ? 'text-white' : 'text-white/35'
+                          className={`font-mono text-xs font-bold tabular-nums ${
+                            isActive ? 'text-ink' : 'text-ink-muted'
                           }`}
                         >
                           {item.step}
                         </span>
-                        <span className="font-mono text-xs uppercase tracking-[0.14em] text-white/55">
+                        <span className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink-muted">
                           {item.label}
                         </span>
                       </div>
                       {idx < THEORY_OF_CHANGE_STEPS.length - 1 && (
-                        <span className="font-mono text-[11px] text-white/25">↓</span>
+                        <span className="font-mono text-xs font-bold text-ink-muted">↓</span>
                       )}
                     </div>
-                    <div className="mt-2 font-mono text-base font-semibold text-white">
+                    <div className="mt-2 font-mono text-base font-bold text-ink">
                       {item.short}
                     </div>
                     {isActive && (
-                      <p className="mt-2 text-xs leading-relaxed text-white/65">{item.outcome}</p>
+                      <p className="mt-2 text-sm font-medium leading-relaxed text-ink-secondary">
+                        {item.outcome}
+                      </p>
                     )}
                   </button>
                 );
@@ -231,30 +230,30 @@ export function HomePage({onNavigate}: HomePageProps) {
       </section>
 
       {/* ── INTERACTIVE 5 PILLARS ── */}
-      <section className="border-b border-white/12 py-20 md:py-24">
+      <section className="border-b border-line py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="flex flex-col justify-between gap-4 border-b border-white/12 pb-8 md:flex-row md:items-end">
+          <div className="flex flex-col justify-between gap-4 border-b border-line pb-8 md:flex-row md:items-end">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
                 Five Foundations · Visually
               </p>
-              <h2 className="mt-2 font-mono text-3xl font-bold tracking-[-0.02em] text-white md:text-4xl">
+              <h2 className="mt-2 font-mono text-3xl font-bold tracking-[-0.02em] text-ink md:text-4xl">
                 Research Pillars
               </h2>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('research')}
-              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.14em] text-white/55 transition-colors hover:text-white"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink-secondary transition-colors hover:text-ink"
             >
               All 5 Pillars
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-4 w-4" />
             </button>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Left: Interactive 5-Pillar Selector */}
-            <div className="divide-y divide-white/10 border-y border-white/10 lg:col-span-5">
+            <div className="divide-y divide-line border-y border-line lg:col-span-5">
               {RESEARCH_PILLARS.map((pillar, idx) => {
                 const isSelected = idx === selectedPillarIdx;
                 return (
@@ -263,22 +262,22 @@ export function HomePage({onNavigate}: HomePageProps) {
                     type="button"
                     onClick={() => setSelectedPillarIdx(idx)}
                     className={`group flex w-full items-start justify-between gap-4 px-4 py-4 text-left transition-colors duration-150 ${
-                      isSelected ? 'bg-white/[0.07]' : 'hover:bg-white/[0.025]'
+                      isSelected ? 'bg-subtle' : 'hover:bg-card-hover'
                     }`}
                   >
                     <div className="flex items-baseline gap-4">
                       <span
-                        className={`font-mono text-xs tabular-nums ${
-                          isSelected ? 'text-white' : 'text-white/30'
+                        className={`font-mono text-xs font-bold tabular-nums ${
+                          isSelected ? 'text-ink' : 'text-ink-muted'
                         }`}
                       >
                         {pillar.num}
                       </span>
                       <div>
-                        <h3 className="font-mono text-sm font-semibold text-white md:text-base">
+                        <h3 className="font-mono text-sm font-bold text-ink md:text-base">
                           {pillar.title}
                         </h3>
-                        <p className="mt-1 text-xs leading-relaxed text-white/55">
+                        <p className="mt-1 text-sm font-medium leading-relaxed text-ink-secondary">
                           {pillar.plainEnglish}
                         </p>
                       </div>
@@ -286,8 +285,8 @@ export function HomePage({onNavigate}: HomePageProps) {
                     <ArrowUpRight
                       className={`mt-1 h-4 w-4 shrink-0 transition-transform duration-150 ${
                         isSelected
-                          ? 'translate-x-0.5 -translate-y-0.5 text-white'
-                          : 'text-white/25 group-hover:text-white/70'
+                          ? 'translate-x-0.5 -translate-y-0.5 text-ink'
+                          : 'text-ink-muted group-hover:text-ink'
                       }`}
                     />
                   </button>
@@ -296,20 +295,20 @@ export function HomePage({onNavigate}: HomePageProps) {
             </div>
 
             {/* Right: Per-Pillar Intuitive Interactive Visual */}
-            <div className="flex flex-col justify-between border border-white/15 bg-[#070707] lg:col-span-7">
+            <div className="flex flex-col justify-between border border-line bg-card lg:col-span-7">
               <PillarVisualDiagram pillarId={activePillar.id} compact />
 
-              <div className="flex flex-col justify-between gap-3 border-t border-white/12 px-6 py-4 sm:flex-row sm:items-center">
-                <p className="font-serif text-base italic text-white/90">
+              <div className="flex flex-col justify-between gap-3 border-t border-line px-6 py-4 sm:flex-row sm:items-center">
+                <p className="font-serif text-lg font-medium italic text-ink">
                   “{activePillar.plainEnglish}”
                 </p>
                 <button
                   type="button"
                   onClick={() => onNavigate('research')}
-                  className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] uppercase tracking-[0.14em] text-white/65 transition-colors hover:text-white"
+                  className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink transition-opacity hover:opacity-75"
                 >
                   Explore Pillar
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
             </div>
@@ -318,20 +317,20 @@ export function HomePage({onNavigate}: HomePageProps) {
       </section>
 
       {/* ── ORIGINAL ATTRIBUTED QUOTES ── */}
-      <section className="border-b border-white/12 bg-[#050505] py-16 md:py-20">
+      <section className="border-b border-line bg-subtle py-16 md:py-20">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-8 font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">
+          <div className="mb-8 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
             First-Principles Lineage
           </div>
-          <div className="grid grid-cols-1 gap-px bg-white/12 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-px bg-line md:grid-cols-2 lg:grid-cols-4">
             {ORIGINAL_QUOTES.map((quote) => (
-              <figure key={quote.id} className="flex flex-col justify-between bg-black p-6">
-                <blockquote className="font-serif text-[16px] italic leading-relaxed text-white/85">
+              <figure key={quote.id} className="flex flex-col justify-between bg-card p-6">
+                <blockquote className="font-serif text-[17px] font-medium italic leading-relaxed text-ink">
                   “{quote.text}”
                 </blockquote>
-                <figcaption className="mt-6 border-t border-white/10 pt-3">
-                  <div className="font-mono text-xs font-semibold text-white">{quote.author}</div>
-                  <div className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white/40">
+                <figcaption className="mt-6 border-t border-line pt-3">
+                  <div className="font-mono text-xs font-bold text-ink">{quote.author}</div>
+                  <div className="mt-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-muted">
                     {quote.role}
                   </div>
                 </figcaption>
@@ -342,24 +341,24 @@ export function HomePage({onNavigate}: HomePageProps) {
       </section>
 
       {/* ── DASC COLLECTIVE SPOTLIGHT (WITH OFFICIAL DASC LOGO) ── */}
-      <section className="border-b border-white/12 py-20 md:py-24">
+      <section className="border-b border-line py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center lg:col-span-7">
-              <div className="shrink-0 border border-white/12 bg-black p-4">
+              <div className="shrink-0 border border-line bg-page p-4">
                 <BrandLogo brand="dasc" className="h-24 w-24 md:h-28 md:w-28" />
               </div>
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
                   Amyndra Labs / Collective
                 </p>
-                <h2 className="mt-2 font-mono text-2xl font-bold text-white md:text-3xl">
+                <h2 className="mt-2 font-mono text-2xl font-bold text-ink md:text-3xl">
                   Delhi AI Alignment &amp; Safety Collective
                 </h2>
-                <p className="mt-2 font-mono text-xs uppercase tracking-[0.14em] text-white/55">
+                <p className="mt-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink-secondary">
                   Think in Principles · Build with Proofs
                 </p>
-                <p className="mt-3 max-w-lg text-sm text-white/60">
+                <p className="mt-3 max-w-lg text-[15px] font-medium leading-relaxed text-ink-secondary">
                   Translating foundational intelligence science into evaluation frameworks,
                   safety engineering, and governance.
                 </p>
@@ -367,12 +366,12 @@ export function HomePage({onNavigate}: HomePageProps) {
             </div>
 
             <div className="flex flex-col gap-4 lg:col-span-5 lg:items-end">
-              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-white/55 lg:justify-end">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-semibold text-ink-secondary lg:justify-end">
                 {DASC_TRANSLATION_CHAIN.map((item, idx) => (
                   <span key={item.step} className="inline-flex items-center gap-2">
-                    <span className="text-white/85">{item.label}</span>
+                    <span className="text-ink">{item.label}</span>
                     {idx < DASC_TRANSLATION_CHAIN.length - 1 && (
-                      <span className="text-white/25">→</span>
+                      <span className="text-ink-muted">→</span>
                     )}
                   </span>
                 ))}
@@ -380,10 +379,10 @@ export function HomePage({onNavigate}: HomePageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('dasc')}
-                className="mt-2 inline-flex items-center gap-2 border border-white px-6 py-3 font-mono text-xs uppercase tracking-[0.14em] text-white transition-colors hover:bg-white hover:text-black"
+                className="mt-2 inline-flex items-center gap-2 border border-ink px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-cta hover:text-cta-ink"
               >
                 Explore DASC
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </div>
@@ -391,16 +390,16 @@ export function HomePage({onNavigate}: HomePageProps) {
       </section>
 
       {/* ── SUBSTACK DISPATCH ── */}
-      <section className="border-b border-white/12 bg-[#050505] py-16 md:py-20">
+      <section className="border-b border-line bg-subtle py-16 md:py-20">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-6 md:flex-row md:items-center">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-ink-muted">
               Blog &amp; Dispatches · Substack
             </p>
-            <h2 className="mt-2 font-mono text-2xl font-bold text-white md:text-3xl">
+            <h2 className="mt-2 font-mono text-2xl font-bold text-ink md:text-3xl">
               {SUBSTACK_DISPATCHES[0].title} — {SUBSTACK_DISPATCHES[0].subtitle}
             </h2>
-            <p className="mt-2 text-sm text-white/55">
+            <p className="mt-2 text-[15px] font-medium text-ink-secondary">
               Latest dispatch by {SUBSTACK_DISPATCHES[0].author} on Substack.
             </p>
           </div>
@@ -410,15 +409,15 @@ export function HomePage({onNavigate}: HomePageProps) {
               href={SUBSTACK_DISPATCHES[0].url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-white bg-white px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-black transition-colors hover:bg-transparent hover:text-white"
+              className="inline-flex items-center gap-2 border border-ink bg-cta px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-cta-ink transition-colors hover:bg-transparent hover:text-ink"
             >
               Read on Substack
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <ArrowUpRight className="h-4 w-4" />
             </a>
             <button
               type="button"
               onClick={() => onNavigate('contact')}
-              className="inline-flex items-center gap-2 border border-white/25 px-6 py-3 font-mono text-xs uppercase tracking-[0.14em] text-white/80 transition-colors hover:border-white hover:text-white"
+              className="inline-flex items-center gap-2 border border-line-strong px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:border-ink hover:bg-card"
             >
               Get in Touch
             </button>
